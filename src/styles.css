@@ -201,3 +201,123 @@ html[data-motion=reduced],html[data-motion=off]{scroll-behavior:auto}html[data-m
 @keyframes resume-enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:700px){.resume-view{padding:36px 0 52px}.resume-header{align-items:flex-start;margin:24px 0 20px}.resume-workspace{padding:10px}.resume-document{height:65vh;min-height:360px}.resume-actions .button{min-height:44px}}
 html:not([data-motion=full]) .resume-back:hover span,html:not([data-motion=full]) .resume-actions .button:hover .resume-action-icon{transform:none}
+
+/* Dark theme: shared surfaces, hierarchy and control geometry. */
+:root:not([data-theme=light]) {
+  --bg: #090909;
+  --surface: #131313;
+  --tag: #1c1c1c;
+  --border: #303030;
+  --control-border: #414141;
+  --accent-border: #5c8068;
+  --text: #f4f4f4;
+  --accent-text: #d6d6d6;
+  --muted: #ababab;
+  --subtle: #949494;
+  --danger: #f08080;
+  --control-height: 44px;
+  --control-radius: 8px;
+  --icon-control-size: 36px;
+  --icon-size: 18px;
+  --space-compact: 8px;
+  --space-related: 16px;
+  --type-label: 12px;
+  --type-heading: 15px;
+}
+
+:root:not([data-theme=light]) :is(.hero-education, .project p, .project-points, .skill-group p, .achievement p, .education-timeline p) {
+  font-size: var(--type-small);
+  line-height: 1.75;
+}
+
+:root:not([data-theme=light]) :is(.section-label h2, .achievement:not(.achievement-featured) h3, .education-timeline h3) {
+  font-size: var(--type-heading);
+  line-height: 1.45;
+}
+
+:root:not([data-theme=light]) :is(.education-timeline .education-meta, .achievement .achievement-meta, .availability, .cstatus, .resume-view .resume-fallback) {
+  font-size: var(--type-label);
+}
+
+:root:not([data-theme=light]) :is(.achievement.achievement-featured, .resume-workspace) {
+  padding: var(--card-space);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+:root:not([data-theme=light]) :is(.resume-document, .resume-state) {
+  border-radius: var(--control-radius);
+  background: var(--bg);
+}
+
+:root:not([data-theme=light]) :is(.hero-actions, .hero-social, .header-utilities, .resume-actions) {
+  gap: var(--space-compact);
+}
+
+:root:not([data-theme=light]) :is(.cform, .cform-row, .cform-foot) {
+  gap: var(--space-related);
+}
+
+:root:not([data-theme=light]) :is(.button, .cform .btn, .form-wrap summary) {
+  min-height: var(--control-height);
+  padding-inline: var(--space-related);
+  gap: var(--space-compact);
+  border-radius: var(--control-radius);
+  font-size: var(--type-small);
+}
+
+:root:not([data-theme=light]) :is(.button-secondary, .command-trigger, .theme-toggle, .motion-control summary, .hero-social .social-icon, .cform input, .cform textarea, .email-link) {
+  background: var(--surface);
+  border-color: var(--control-border);
+  border-radius: var(--control-radius);
+}
+
+:root:not([data-theme=light]) .cform :is(input, textarea):focus {
+  border-color: var(--muted);
+}
+
+:root:not([data-theme=light]) :is(.command-trigger, .theme-toggle, .motion-control summary, .hero-social .social-icon) {
+  min-height: var(--icon-control-size);
+  color: var(--muted);
+}
+
+:root:not([data-theme=light]) :is(.theme-toggle, .motion-control summary, .hero-social .social-icon) {
+  display: grid;
+  place-items: center;
+  width: var(--icon-control-size);
+  height: var(--icon-control-size);
+  padding: 0;
+  font-size: var(--icon-size);
+  line-height: 1;
+}
+
+:root:not([data-theme=light]) :is(.hero-social .social-icon svg, .achievement svg) {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+:root:not([data-theme=light]) :is(.button-secondary, .command-trigger, .theme-toggle, .motion-control summary, .hero-social .social-icon, .email-link):is(:hover, :focus-visible) {
+  color: var(--text);
+  border-color: var(--accent-border);
+}
+
+:root:not([data-theme=light]) .cform-error {
+  color: var(--danger);
+}
+
+:root:not([data-theme=light]) .cform [aria-invalid=true] {
+  border-color: var(--danger);
+}
+
+@media (max-width: 900px) {
+  :root:not([data-theme=light]) .project-details {
+    padding-inline: var(--card-space);
+    padding-bottom: var(--card-space);
+  }
+}
+
+@media (max-width: 700px) {
+  :root:not([data-theme=light]) .resume-workspace {
+    padding: var(--space-compact);
+  }
+}
