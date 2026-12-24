@@ -25,12 +25,14 @@ function Project({ project, index, expanded, onSelect }) {
   return (
     <article id={id} className={`project project-accordion${expanded ? ' is-expanded' : ''}${index === 0 ? ' project-featured' : ''}`}>
       <h3 className="project-accordion-heading"><button type="button" className="project-toggle" aria-expanded={expanded} aria-controls={`${id}-details`} onClick={onSelect}><span className="project-number">0{index + 1}</span><span className="project-name">{project.title}</span><span className="project-toggle-icon" aria-hidden="true">{expanded ? '−' : '+'}</span></button></h3>
-      <div className="project-details" id={`${id}-details`} hidden={!expanded}>
+      <div className="project-details" id={`${id}-details`} aria-hidden={!expanded} inert={expanded ? undefined : ''}>
+      <div className="project-details-inner">
       <div className="project-topline"><span>{index === 0 ? 'Featured project' : project.status}</span></div>
       <p>{project.text}</p>
       <ul className="project-points">{project.points.map(point => <li key={point}>{point}</li>)}</ul>
       <ul className="tags" aria-label={`${project.title} technologies`}>{project.technologies.map(tech => <li key={tech}>{tech}</li>)}</ul>
       <div className="project-links"><ExternalLink href={project.source}>GitHub</ExternalLink>{project.live && <ExternalLink href={project.live}>Live demo</ExternalLink>}</div>
+      </div>
       </div>
     </article>
   )
