@@ -147,9 +147,8 @@ export default function App() {
           </section>
           </>}
         </main>
-        <section className="footer-quotes" aria-label="Personal quotes">
-          <figure className="quote-block" data-reveal><figcaption className="quote-label">01 <span>—</span> VIRAT KOHLI</figcaption><blockquote>“Consistency is boring. It's very tough.”</blockquote></figure>
-          <figure className="quote-block" data-reveal><figcaption className="quote-label">02 <span>—</span> STEVE JOBS</figcaption><blockquote>“The only way to do great work is to love what you do.”</blockquote></figure>
+        <section className="footer-quotes" aria-label="Featured quote">
+          <figure className="quote-block" data-reveal><blockquote>“Consistency is boring. It's very tough.”</blockquote><figcaption className="quote-author">— Virat Kohli</figcaption></figure>
         </section>
         <footer className="site-footer"><span>© {new Date().getFullYear()} Akib Shaikh</span><a href="#home">Back to top ↑</a></footer>
       </div>
