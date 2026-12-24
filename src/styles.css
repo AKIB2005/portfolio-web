@@ -564,11 +564,7 @@ html:not([data-motion=full]) :is(.hero-social .social-icon svg,.project-toggle-i
   .header-utilities .theme-toggle{width:44px}
 }
 @media(max-width:360px){.site-header nav ul{gap:2px 8px}.site-header nav a{font-size:11px}}
-
-@media(min-width:1001px){
-  .hero>.flower{left:auto;right:0;top:50%;height:min(100%,480px);width:auto;aspect-ratio:240/500;transform:translateY(-50%)}
-  .hero>:not(.flower){max-width:calc(100% - 250px)}
-}
+@media(max-width:360px){.hero-social .social-icon[data-tooltip^="Discord"]::after{left:auto;right:0;transform:translateY(3px)}.hero-social .social-icon[data-tooltip^="Discord"]:is(:hover,:focus-visible)::after{transform:translateY(0)}}
 
 /* A single, quiet closing thought. */
 .footer-quotes{display:block;padding:clamp(52px,9vw,88px) 0;border-top:1px solid var(--border)}

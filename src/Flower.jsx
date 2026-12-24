@@ -20,7 +20,7 @@ export default function Flower() {
     const fine = matchMedia('(hover: hover) and (pointer: fine)')
     const state = BRANCHES.map(() => ({ bend: 0, velocity: 0, tip: 0, tipVelocity: 0, gust: 0 }))
     let width = 0, height = 0, scale = 1, rect, frame = 0, previous = 0, time = 0, visible = false
-    let pointerX = -10000, pointerY = -10000, pointerTime = 0, pendingPointer = null
+    let pointerX = -10000, pointerY = -10000, pointerTime = 0
 
     const resize = () => {
       rect = element.getBoundingClientRect(); width = rect.width; height = rect.height
@@ -33,16 +33,11 @@ export default function Flower() {
     const point = ([x, y]) => [x * scale, y * scale]
     const move = event => {
       if (!visible || reduced() || !fine.matches) return
-      pendingPointer = { clientX: event.clientX, clientY: event.clientY, movementX: event.movementX }
-    }
-    const updatePointer = event => {
       rect = element.getBoundingClientRect()
       const x = event.clientX - rect.left, y = event.clientY - rect.top, now = performance.now()
       const dt = Math.max(16, now - pointerTime)
       const speed = pointerTime ? Math.min(1, Math.hypot(x - pointerX, y - pointerY) / dt / 1.5) : 0
       pointerX = x; pointerY = y; pointerTime = now
-      const reach = 75 * scale
-      if (!scale || x < -reach || x > width + reach || y < -reach || y > height + reach) return
       BRANCHES.forEach((branch, i) => {
         const [bx, by] = point(branch.base), [cx, cy] = point(branch.control), [tx, ty] = point(branch.tip)
         const distance = Math.min(...[0, .25, .5, .75, 1].map(t => Math.hypot(x - ((1-t)**2*bx + 2*(1-t)*t*cx + t*t*tx), y - ((1-t)**2*by + 2*(1-t)*t*cy + t*t*ty))))
@@ -103,12 +98,10 @@ export default function Flower() {
       frame = 0
       if (!visible || document.hidden || reduced()) return
       const dt = previous ? Math.min((now - previous) / 1000, .05) : 0
-      previous = now; time += dt
-      if (pendingPointer) { updatePointer(pendingPointer); pendingPointer = null }
-      simulate(dt); render(false); frame = requestAnimationFrame(tick)
+      previous = now; time += dt; simulate(dt); render(false); frame = requestAnimationFrame(tick)
     }
     const sync = () => {
-      if (!visible || document.hidden || reduced()) { cancelAnimationFrame(frame); frame = 0; previous = 0; pendingPointer = null; if (reduced()) render(true) }
+      if (!visible || document.hidden || reduced()) { cancelAnimationFrame(frame); frame = 0; previous = 0; if (reduced()) render(true) }
       else if (!frame) frame = requestAnimationFrame(tick)
     }
     const observer = 'IntersectionObserver' in window ? new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync() }) : null
