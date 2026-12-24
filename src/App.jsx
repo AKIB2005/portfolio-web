@@ -67,6 +67,25 @@ export default function App() {
     elements.forEach(element => observer.observe(element))
     return () => observer.disconnect()
   }, [resumeView])
+  useEffect(() => {
+    const links = document.querySelectorAll('.site-header nav a')
+    const setActive = id => links.forEach(link => {
+      if (link.getAttribute('href') === `#${id}`) link.setAttribute('aria-current', 'location')
+      else link.removeAttribute('aria-current')
+    })
+    if (resumeView) { setActive('resume'); return undefined }
+    setActive('home')
+    if (!('IntersectionObserver' in window)) return undefined
+    const visible = new Set()
+    const sections = document.querySelectorAll('.hero, #work, #profile, #contact')
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target))
+      const current = Array.from(sections).filter(section => visible.has(section)).pop()
+      if (current) setActive(current.classList.contains('hero') ? 'home' : current.id)
+    }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 })
+    sections.forEach(section => observer.observe(section))
+    return () => observer.disconnect()
+  }, [resumeView])
 
   return (
     <>
