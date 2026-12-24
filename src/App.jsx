@@ -3,7 +3,6 @@ import ContactForm from './ContactForm'
 import Flower from './Flower'
 import CommandPalette from './CommandPalette'
 import SocialLinks from './SocialLinks'
-import MotionControl from './MotionControl'
 import ResumeView from './ResumeView'
 import { PROFILE, FEATURED, STACK } from './data'
 
@@ -44,6 +43,13 @@ export default function App() {
   const [activeProject, setActiveProject] = useState(() => FEATURED.find(p => location.hash === `#project-${p.title.toLowerCase()}`)?.title || FEATURED[0].title)
   const tabs = ['education', 'achievements', 'skills']
   const [profileTab, setProfileTab] = useState(() => tabs.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'education')
+  useEffect(() => {
+    const media = matchMedia('(prefers-reduced-motion: reduce)')
+    const apply = () => { document.documentElement.dataset.motion = media.matches ? 'reduced' : 'full' }
+    apply()
+    media.addEventListener('change', apply)
+    return () => media.removeEventListener('change', apply)
+  }, [])
   useEffect(() => {
     const update = () => { const hash = location.hash.slice(1); setResumeView(hash === 'resume'); if (tabs.includes(hash)) setProfileTab(hash); const project = FEATURED.find(p => hash === `project-${p.title.toLowerCase()}`); if (project) setActiveProject(project.title) }
     addEventListener('hashchange', update)
@@ -94,7 +100,7 @@ export default function App() {
         <header className="site-header" id="home">
           <a className="brand" href="#home" aria-label="Akib Builds, home">AKIB <span>BUILDS</span><i>.</i></a>
           <nav aria-label="Main navigation"><ul>{navigation.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul></nav>
-          <div className="header-utilities"><CommandPalette /><MotionControl />
+          <div className="header-utilities"><CommandPalette />
           <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>{theme === 'dark' ? '☼' : '☾'}</button></div>
         </header>
 
